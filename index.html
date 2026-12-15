@@ -72,7 +72,8 @@
     <div id="footer">
       <button id="fullscreen" type="button"></button>
     </div>
-    <script>
+    <script>/* the data comes in parts (GitHub limit), streamed to the loader as one file */(function(){var P=["Build/WebGL.data.unityweb.part1", "Build/WebGL.data.unityweb.part2", "Build/WebGL.data.unityweb.part3"],T=119728550,f=window.fetch.bind(window);window.fetch=function(u,o){var s=typeof u==="string"?u:(u&&u.url)||"";if(!/WebGL\.data\.unityweb(\?|$)/.test(s))return f(u,o);var i=0,r=null;function next(c){return(r?Promise.resolve(r):f(P[i]).then(function(x){if(!x.ok)throw new Error(P[i]+" "+x.status);r=x.body.getReader();return r})).then(function(rd){return rd.read()}).then(function(d){if(d.done){r=null;i++;if(i>=P.length){c.close();return}return next(c)}c.enqueue(d.value)})}return Promise.resolve(new Response(new ReadableStream({pull:next}),{status:200,headers:{"Content-Length":String(T),"Content-Type":"application/octet-stream"}}))};})();</script>
+<script>
       var ru = (navigator.language || "").toLowerCase().indexOf("ru") === 0;
       var T = ru
         ? { loading: "Загрузка…", starting: "Почти готово…", fullscreen: "На весь экран",
